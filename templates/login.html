@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Momentra - Login</title>
+    {% block css %}
+    <!--Bootstrap CSS-->
+    <link rel="stylesheet" href="{% static 'css/bootstrap/bootstrap.css' %}" id="bootstrap-style" type="text/css">
+    {% block extra_css %}{% endblock %}
+    {% endblock %}
+
+    {% block js %}
+    <!--Bootstrap JS-->
+    <script src="{% static 'scripts/bootstraps/bootstrap.js' %}" type="text/javascript"></script>
+    {% block extra_js %}{% endblock %}
+    {% endblock %}
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid" style="height: 100vh;">
+        <div class="d-flex justify-content-center align-items-sm-center pt-4 pt-md-0" style="height: 100%;">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+                        <div class="card shadow p-sm-2 p-md-3">
+                            <div class="card-body d-flex flex-column align-items-center justify-content-around gap-3">
+                                <div class="d-flex flex-column align-items-center">
+                                    <div class="card-title h4" id="title">Login</div>
+                                    <div class="card-subtitle h6 text-muted" id="subtitle">Welcome Back</div>
+                                </div>
+                                {% if message %}
+                                    <div class="alert alert-danger w-100" role="alert">
+                                        {{ message }}
+                                    </div>
+                                {% endif %}
+                                <form action="{% url 'register' %}" method="POST" class="d-flex-column justify-content-around w-100 d-none" id="registerForm">
+                                    {% csrf_token %}
+                                    <div class="form-group mb-3">
+                                        {{ register_form.name }}
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        {{ register_form.email }}
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        {{ register_form.password1 }}
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        {{ register_form.password2 }}
+                                    </div>
+                                    <div class="form-group d-flex justify-content-center">
+                                        <button class="btn btn-primary w-100" type="submit">
+                                            <h5 style="letter-spacing: 1rem;">SIGN UP</h5>
+                                        </button>
+                                    </div>
+                                </form>
+                                <form action="{% url 'login' %}" method="POST" class="d-flex-column justify-content-around w-100" id="loginForm">
+                                    {% csrf_token %}
+                                    <div class="form-group mb-3">
+                                        {{ login_form.username }}
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        {{ login_form.password }}
+                                        <p class="d-flex justify-content-end">
+                                            <a href="#" style="text-decoration: none;">Forgot Password?</a>
+                                        </p>
+                                    </div>
+                                    <div class="form-group d-flex justify-content-center">
+                                        <button class="btn btn-primary w-100" type="submit">
+                                            <h5 style="letter-spacing: 1rem;">LOGIN</h5>
+                                        </button>
+                                    </div>
+                                </form>
+                                <div class="d-flex justify-content-center">
+                                    <div class="d-flex">
+                                        <div id="toggleText1">Don't have an account?</div>
+                                        <input class="form-check-input me-2 d-none" type="checkbox" id="toggleLogin" onchange="toggleLabel()">
+                                        &nbsp;
+                                        <label class="form-check-label text-primary" for="toggleLogin" id="toggleText" style="cursor: pointer;">
+                                          Sign Up
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="mx-3">OR</span>
+                                </div>
+                                <div class="d-flex justify-content-center w-100">
+                                    <button class="btn btn-lg btn-outline-secondary w-100" type="button">
+                                        <h5>CONTINUE WITH GOOGLE</h5>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+      function toggleLabel() {
+        const checkbox = document.getElementById("toggleLogin");
+        const label = document.getElementById("toggleText");
+        const toggleText1 = document.getElementById("toggleText1");
+        const title = document.getElementById("title");
+        const subtitle = document.getElementById("subtitle");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        loginForm.classList.toggle("d-none");
+        registerForm.classList.toggle("d-none");
+
+        toggleText1.textContent = checkbox.checked ? "Already have an account?" : "Don't have an account?";
+        label.textContent = checkbox.checked ? "Login" : "Sign Up";
+        title.textContent = checkbox.checked ? "Sign Up" : "Login";
+        subtitle.textContent = checkbox.checked ? "Welcome Create a new account" : "Welcome Back";
+
+      }
+    </script>
+</body>
+</html>

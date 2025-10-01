@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .nav{
+        border-bottom: white 1px solid;
+    }
+
+    .nav-link{
+        width: 20%;
+        border: none;
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: transparent;
+        color: white;
+        font-weight: bold;
+        border-bottom: white 3px solid;
+    }
+
+    .nav-tabs .nav-link {
+        color: #fff;
+        border: none;
+    }
+
+    .nav-tabs .nav-link:hover {
+        background: linear-gradient(to top, rgba(255, 255, 255, 0.500) 0%, #ffffff00 100%);
+        color: white;
+        font-weight: bolder;
+    }
+
+    .custom-card {
+        min-height: 40vh;
+        font-size: 1.25rem;
+        background-color: whitesmoke;
+    }
+
+    .custom-card-2 {
+        min-height: 20vh;
+        font-size: 1.25rem;
+        background-color: whitesmoke;
+    }
+</style>
+{% endblock %}
+
+
+
+{% block contents %}
+<div class="container-fluid">
+    <div class="row justify-content-center text-light text-center mb-5">
+        <h1>PACKAGES & PRICING</h1>
+        <h3>Choose the right package for your event</h3>
+        <h5>We offer a range of packages to suit your event needs. Whether you're hosting a small gathering or a large conference, we have the perfect solution for you.</h5>
+        <h4>Explore our packages below. Pay only for what you need.</h4>
+    </div>
+    <nav>
+      <div class="nav nav-tabs justify-content-around" id="nav-tab" role="tablist">
+        {% for m in modules %}
+        <button class="nav-link {% if forloop.first %}active{% endif %}" id="nav-{{ m.tag|lower }}-tab" data-bs-toggle="tab" data-bs-target="#nav-{{ m.tag|lower }}" type="button" role="tab" aria-controls="nav-{{ m.tag|lower }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ m.name }}</button>
+        {% endfor %}
+        {% if packages %}
+        <button class="nav-link" id="nav-packages-tab" data-bs-toggle="tab" data-bs-target="#nav-packages" type="button" role="tab" aria-controls="nav-packages" aria-selected="false">Packages</button>
+        {% endif %}
+      </div>
+    </nav>
+    <div class="tab-content" id="nav-tabContent">
+        {% for m in modules %}
+        <div class="tab-pane fade show {% if forloop.first %}active{% endif %}" id="nav-{{ m.tag|lower }}" role="tabpanel" aria-labelledby="nav-{{ m.tag|lower }}-tab">
+            <div class="container-fluid text-center text-light my-2">
+                <h4>{{ m.name }} Features</h4>
+                <h5>{{ m.description }}</h5>
+                <p>*All purchase will include dashboard to monitor and edit for each of your purchased products.</p>
+                <div>*Try for <b>FREE</b> after choosing and pay later in dashboard</div>
+            </div>
+            <div class="row d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-center py-5 mb-1">
+                {% for tier in m.tiers %}
+                <div class="col-12 col-sm-8 col-md-5 col-lg-4 col-xl-3">
+                    <a href="{% url 'create_event' tier.id 0 %}">
+                        <div class="card mb-3 mb-md-0">
+                            <div class="card-header text-center" style="background-color: {{ tier.color }};">
+                                <h5>{{ tier.tier_name }}</h5>
+                            </div>
+                            <div class="card-body custom-card d-flex flex-column justify-content-between">
+                                <ul>
+                                    {% for desc in tier.descriptions %}
+                                    <li>{{ desc.description|safe }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <button class="btn btn-lg btn-outline-secondary">View Demo</button>
+                            </div>
+                            <div class="card-footer bg-danger text-center text-light">
+                                <h3>RM {{ tier.price }}</h3>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-5 col-lg-3">
+                <div class="card">
+                    <div class="card-header text-center"><h5>Add-On</h5></div>
+                    <div class="card-body text-center">
+                        <h6>Own design and background.</h6>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-6 text-center text-danger">
+                            <h2>RM 10</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        {% endfor %}
+        {% if packages %}
+        <div class="tab-pane fade" id="nav-packages" role="tabpanel" aria-labelledby="nav-packages-tab">
+                <div class="container-fluid text-center text-light my-2">
+                    <h4>Packages</h4>
+                    <h5>All products packed for less</h5>
+                    <p>*All purchase will include dashboard to monitor and edit for each of your purchased products.</p>
+                </div>
+            <div class="row d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-center py-5 mb-1">
+                {% for p in packages %}
+                <div class="col-12 col-sm-8 col-md-5 col-lg-4 col-xl-3">
+                    <a href="{% url 'create_event' p.id 1 %}">
+                        <div class="card mb-3 mb-md-0">
+                            <div class="card-header text-center bg-warning">
+                                <h5>{{ p.name }}</h5>
+                            </div>
+                            <div class="card-body custom-card-2 d-flex flex-column justify-content-between">
+                                <ul>
+                                    {% for desc in p.descriptions %}
+                                    <li>{{ desc.description|safe }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-danger text-center text-light d-flex justify-content-center align-items-center">
+                                <h3>RM {{ p.price }}</h3>&nbsp;<div>*Saves RM{{ p.saves }}</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+</div>
+{% endblock %}
